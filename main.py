@@ -14,6 +14,15 @@ class Hervy:
         self.canvas = tk.Canvas(self.window, width=1440, height=820, bg="black", highlightthickness=0)
         self.canvas.pack()
         self.circule = self.canvas.create_oval(500, 190, 940, 630, outline="#FFFFFF", width=6)
+        self.entry_text = tk.Entry(
+            self.window, 
+            width=30, 
+            bg="#808080", 
+            fg="#FFFFFF",
+            insertbackground="#FFFFFF",
+            font=("Arial", 14)
+        )
+        self.entry_text.pack(pady=15)
 
     async def _generate_audio(self, text, voice):
         try:
