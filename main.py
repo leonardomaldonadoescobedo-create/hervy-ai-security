@@ -14,15 +14,6 @@ class Hervy:
         self.canvas = tk.Canvas(self.window, width=1440, height=820, bg="black", highlightthickness=0)
         self.canvas.pack()
         self.circule = self.canvas.create_oval(500, 190, 940, 630, outline="#FFFFFF", width=6)
-        self.entry_text = tk.Entry(
-            self.window, 
-            width=30, 
-            bg="#808080", 
-            fg="#FFFFFF",
-            insertbackground="#FFFFFF",
-            font=("Arial", 14)
-        )
-        self.entry_text.pack(pady=15)
 
     async def _generate_audio(self, text, voice):
         try:
@@ -55,10 +46,7 @@ class Hervy:
 
     def speak_english(self):
         self.counter = 1
-        message = (
-            "Welcome home",
-            "At your service, sir.",
-        )
+        message = ("Welcome home", "At your service, sir.",)
 
         try:
             for i in message:
@@ -66,35 +54,29 @@ class Hervy:
         except Exception as e:
             print(f"Error with {e}")
 
-    def 英語_話す(self):
+    def speak_japanese(self):
         self.counter = 2
-        メッセージ = (
-            "お帰りなさい。",
-            "先生、お世話になっております。",
-        )
+        message = ("お帰りなさい。", "先生、お世話になっております。")
 
         try:
-            for よ in メッセージ:
-                self._speak(よ, "ja-JP-KeitaNeural", "#912FEC")
+            for i in message:
+                self._speak(i, "ja-JP-KeitaNeural", "#912FEC")
         except Exception as e:
                 print(f"のエラー {e}")
 
-    def hablar_español(self):
+    def speak_spanish(self):
         self.counter = 3
-        mensaje = (
-            "Bienvenido a casa.",
-            "Señor estoy a sus ordenes.",
-        )
+        message = ("Bienvenido a casa.", "Señor estoy a sus ordenes.",)
 
         try:
-            for i in mensaje:
+            for i in message:
                 self._speak(i, "es-MX-JorgeNeural", "#00BFFF")
         except Exception as e:
             print(f"Error con {e}")
 
 IA = Hervy("Señor", "Alex", 0)
 
-IA.hablar_español()
+IA.speak_spanish()
 IA.speak_english()
-IA.英語_話す()
+IA.speak_japanese()
 IA.window.mainloop()
